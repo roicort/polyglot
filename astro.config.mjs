@@ -12,7 +12,7 @@ import icon from "astro-icon";
 // https://astro.build/config
 export default defineConfig({
   site: "https://roicort.github.io",
-  base: "/launchpad",
+  base: "/polyglot",
   integrations: [mdx(), sitemap(), pagefind(), icon()],
   compressHTML: true,
   vite: {
@@ -21,9 +21,18 @@ export default defineConfig({
       cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],
     },
   },
+  i18n: {
+    locales: ["en", "es", "pt", "fr", "ru", "zh"],
+    defaultLocale: "en",
+  },
   fonts: [{
     provider: fontProviders.fontsource(),
     name: "Space Grotesk",
     cssVariable: "--font-main",
   }],
+  experimental: {
+    incrementalBuild: true,
+    parallelPrerender: true,
+    collectionStorage: "chunked"
+  },
 });

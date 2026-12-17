@@ -51,6 +51,13 @@ bun run preview
 - Authors: `src/content/authors.yml`.
 - Socials: `src/content/socials.yml`.
 
+## Internationalization
+- English is the default language; Spanish, Portuguese, French, Russian, and Chinese pages use `/es/`, `/pt/`, `/fr/`, `/ru/`, and `/zh/` prefixes (after the configured base path).
+- Shared UI translations and per-page dictionaries live directly in `src/i18n/`. The page templates in `src/templates/` are shared by all languages.
+- The language selector, translated routes, and alternate links use the locales configured in Astro. Each configured locale must also have a language definition and UI dictionary in `src/i18n/ui.ts`.
+- `useTranslations()` resolves each UI or page key in the selected language, then falls back to Astro's configured `i18n.defaultLocale` with a warning. Array values fall back as a whole; missing default values are errors.
+- Blog posts, project entries, authors, and testimonials remain in English for now. Links to blog posts and individual projects continue to use their existing English URLs.
+
 Frontmatter example:
 ```md
 ---

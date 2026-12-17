@@ -1,6 +1,9 @@
 ---
 import "@pagefind/default-ui/css/ui.css";
 import { Icon } from 'astro-icon/components';
+import { getLanguage, ui } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+const t = useTranslations(getLanguage(Astro.currentLocale), ui, 'ui');
 const bundlePath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}pagefind/`;
 ---
 
@@ -10,10 +13,10 @@ const bundlePath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}pagefind/`;
 	aria-haspopup="dialog"
 	aria-controls="search-modal"
 	aria-expanded="false"
-	aria-label="Open search dialog"
+	aria-label={t('openSearch')}
 	class="header-button"
 >
-	<span class="sr-only">Open search dialog</span>
+	<span class="sr-only">{t('openSearch')}</span>
 	<span class="search-trigger__icon" aria-hidden="true">
 		<Icon name="tabler:search" size={18} stroke-width={1} />
 	</span>
@@ -26,18 +29,19 @@ const bundlePath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}pagefind/`;
 	aria-modal="true"
 	aria-hidden="true"
 	aria-labelledby="search-modal-title"
+	data-clear-label={t('clearSearch')}
 	inert
 >
 	<div class="search-modal__backdrop" data-close="search"></div>
 	<div class="search-modal__panel">
 		<div class="search-modal__header">
 			<div class="search-modal__title">
-				<p class="search-modal__eyebrow">Search</p>
-				<h2 id="search-modal-title">Find anything on the site</h2>
+				<p class="search-modal__eyebrow">{t('search')}</p>
+				<h2 id="search-modal-title">{t('searchTitle')}</h2>
 			</div>
 			<div class="search-modal__actions">
 				<span class="search-modal__hint">Esc</span>
-				<button type="button" class="search-close" id="search-close" aria-label="Close search dialog">
+				<button type="button" class="search-close" id="search-close" aria-label={t('closeSearch')}>
 					<Icon name="tabler:x" size={16} stroke-width={1.6} />
 				</button>
 			</div>
@@ -45,7 +49,7 @@ const bundlePath = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}pagefind/`;
 		<div id="search-root" hidden>
 			<div id="search" class="pagefind-ui" data-bundle-path={bundlePath}></div>
 		</div>
-		<p class="search-modal__footnote">Powered by Pagefind. Start typing to search posts, pages, and team members.</p>
+		<p class="search-modal__footnote">{t('searchFootnote')}</p>
 	</div>
 </div>
 
@@ -117,8 +121,8 @@ const setSearchVisibility = (isOpen) => {
 const addAriaToPagefind = () => {
 	const clearBtn = document.querySelector('#search-modal .pagefind-ui__search-clear');
 	if (clearBtn && !clearBtn.hasAttribute('aria-label')) {
-		clearBtn.setAttribute('aria-label', 'Clear search');
-		clearBtn.setAttribute('title', 'Clear search');
+		clearBtn.setAttribute('aria-label', searchModal.dataset.clearLabel);
+		clearBtn.setAttribute('title', searchModal.dataset.clearLabel);
 	}
 };
 

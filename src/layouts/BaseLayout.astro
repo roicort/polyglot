@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { getSite } from '../utils/consts';
+import { getLanguage } from '../i18n/ui';
 
 interface Props {
 	title?: string;
@@ -16,7 +17,7 @@ const { title = site.title, description = site.description, image } = Astro.prop
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={getLanguage(Astro.currentLocale)}>
     <head>
         <BaseHead title={title} description={description} image={image} />
     </head>

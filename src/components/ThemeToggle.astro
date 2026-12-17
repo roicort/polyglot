@@ -1,14 +1,17 @@
 ---
-// Theme toggle button with local storage persistence
+import { getLanguage, ui } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+const t = useTranslations(getLanguage(Astro.currentLocale), ui, 'ui');
 ---
 
 <button
 	class="header-button"
 	type="button"
 	id="theme-toggle"
-	aria-label="Toggle theme"
+	aria-label={t('theme')}
+	data-label={t('theme')}
 >
-	<span class="sr-only">Toggle theme</span>
+	<span class="sr-only">{t('theme')}</span>
 	<span class="theme-toggle__icon inline-flex [html[data-theme='dark']_&]:hidden [html[data-theme='blue']_&]:hidden" aria-hidden="true">
 		<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
 			<circle cx="12" cy="12" r="4" />
@@ -41,7 +44,7 @@ const getPreferredTheme = () => {
 const applyTheme = (theme) => {
 	document.documentElement.dataset.theme = theme;
 	const button = document.getElementById('theme-toggle');
-	if (button) button.setAttribute('aria-label', `Toggle theme (current: ${theme})`);
+	if (button) button.setAttribute('aria-label', `${button.dataset.label} (${theme})`);
 };
 
 const nextTheme = (current) => {

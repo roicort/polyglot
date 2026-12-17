@@ -4,11 +4,13 @@ interface Props {
 }
 
 const { date } = Astro.props;
+import { getLanguage } from '../i18n/ui';
+const lang = getLanguage(Astro.currentLocale);
 ---
 
 <time datetime={date.toISOString()}>
 	{
-		date.toLocaleDateString('en-us', {
+		date.toLocaleDateString(lang, {
 			year: 'numeric',
 			month: 'short',
 			day: 'numeric',

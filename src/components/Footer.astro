@@ -5,8 +5,14 @@ import { getCollection } from 'astro:content';
 const site = await getSite();
 import { Icon } from 'astro-icon/components'
 import Clock from './Clock.astro';
+import { getLanguage, ui } from '../i18n/ui';
+import { pageUrl } from '../i18n/routes';
+import { withBase } from '../utils/slugify';
+import { useTranslations } from '../i18n/utils';
 
 const today = new Date();
+const lang = getLanguage(Astro.currentLocale);
+const t = useTranslations(lang, ui, 'ui');
 const socials = (await getCollection('socials')).map((entry) => entry.data);
 const iconMap: Record<string, string> = {
   x: 'tabler:brand-x',
@@ -22,17 +28,17 @@ const iconMap: Record<string, string> = {
   <div class="content-shell">
     <div class="grid gap-10 border-b border-[color:var(--color-border)] pb-10 md:grid-cols-2">
       <div class="space-y-6">
-        <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Resources</p>
+        <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{t('resources')}</p>
         <div class="grid gap-2 sm:grid-cols-2 text-sm text-ink">
           <a class="transition-colors hover:text-ink" href="https://astro.build" target="_blank">Astro Docs</a>
-          <a class="transition-colors hover:text-ink" href="https://docs.astro.build/en/guides/content-collections/" target="_blank">Content collections</a>
+          <a class="transition-colors hover:text-ink" href="https://docs.astro.build/en/guides/content-collections/" target="_blank">{t('collections')}</a>
           <a class="transition-colors hover:text-ink" href="https://tailwindcss.com/docs" target="_blank">Tailwind docs</a>
           <a class="transition-colors hover:text-ink" href="https://github.com/withastro/astro" target="_blank">Astro GitHub</a>
         </div>
       </div>
       <div class="grid gap-8">
         <div class="grid gap-3">
-          <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Connect</p>
+          <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{t('connect')}</p>
           <div class="grid gap-2 sm:grid-cols-2 text-sm text-ink">
             {socials.map((social) => {
               const iconName = social.id ? iconMap[social.id.toLowerCase()] : undefined;
@@ -62,18 +68,18 @@ const iconMap: Record<string, string> = {
           </div>
         </div>
         <div class="grid gap-3">
-          <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Navigation</p>
+          <p class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">{t('navigation')}</p>
           <div class="grid gap-2 sm:grid-cols-2 text-sm text-ink">
-            <a class="transition-colors hover:text-ink" href="/">Home</a>
-            <a class="transition-colors hover:text-ink" href="/blog">Blog</a>
-            <a class="transition-colors hover:text-ink" href="/about">About</a>
-            <a class="transition-colors hover:text-ink" href="/rss.xml">RSS</a>
+            <a class="transition-colors hover:text-ink" href={pageUrl(lang)}>{t('home')}</a>
+            <a class="transition-colors hover:text-ink" href={pageUrl('en', 'blog')}>{t('blog')}</a>
+            <a class="transition-colors hover:text-ink" href={pageUrl(lang, 'about')}>{t('about')}</a>
+            <a class="transition-colors hover:text-ink" href={withBase('/rss.xml')}>RSS</a>
           </div>
         </div>
       </div>
     </div>
     <div class="grid gap-6 pt-8 pb-4 md:flex md:items-center md:justify-between">
-      <p class="text-sm text-ink m-0"> {site.title} &copy; <a href="https://github.com/roicort/launchpad" class="underline text-muted hover:text-ink">Astro Launchpad</a> {today.getFullYear()}. All rights reserved. </p>
+      <p class="text-sm text-ink m-0"> {site.title} &copy; <a href="https://github.com/roicort/launchpad" class="underline text-muted hover:text-ink">Astro Launchpad</a> {today.getFullYear()}. {t('rights')} </p>
       <div class="md:text-right space-y-2 md:space-y-1">
         <div class="flex flex-wrap items-center gap-3 md:justify-end">
           <p class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink m-0">{site.based}</p>
@@ -84,7 +90,7 @@ const iconMap: Record<string, string> = {
             showSeconds={false}
           />
         </div>
-        <p class="text-sm text-muted m-0"> Designed by <a href="https://roicort.github.io" target="_blank" rel="noreferrer" class="underline text-muted hover:text-ink">Rodrigo Cortez</a> in Morelia.</p>
+        <p class="text-sm text-muted m-0"> {t('designedBy')} <a href="https://roicort.github.io" target="_blank" rel="noreferrer" class="underline text-muted hover:text-ink">Rodrigo Cortez</a> {t('in')} Morelia.</p>
       </div>
     </div>
   </div>
